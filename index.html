@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A sunflower-and-starlight birthday website with animated confetti and a mobile-friendly romantic design." />
+  <title>Sunflower Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2.2rem, 1.3rem + 3vw, 4.5rem);
+      --text-hero: clamp(3.1rem, 0.9rem + 8vw, 7rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1.2rem;
+      --radius-xl: 1.8rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 10px 30px rgba(18, 15, 39, 0.12);
+      --shadow-lg: 0 25px 70px rgba(18, 15, 39, 0.2);
+      --transition-interactive: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', system-ui, sans-serif;
+    }
+
+    :root,
+    [data-theme="light"] {
+      --color-bg: #fff8e8;
+      --color-surface: rgba(255, 249, 233, 0.78);
+      --color-surface-2: rgba(255, 252, 243, 0.92);
+      --color-surface-offset: rgba(255, 222, 122, 0.18);
+      --color-border: rgba(115, 77, 20, 0.18);
+      --color-divider: rgba(115, 77, 20, 0.1);
+      --color-text: #2f223a;
+      --color-text-muted: #6f5679;
+      --color-text-faint: #9c87a4;
+      --color-primary: #f2b11b;
+      --color-primary-hover: #d99a0a;
+      --color-highlight: #fff1ad;
+      --color-accent: #6e63ff;
+      --color-card-glow: rgba(242, 177, 27, 0.25);
+      --color-night: #1d1840;
+      --color-night-soft: #352b71;
+      --color-star: #fff6cf;
+      --color-moon: #fff2b0;
+      --color-sunflower-center: #6c4300;
+      --color-sunflower-petal: #ffcc33;
+      --color-sunflower-petal-deep: #f4a500;
+      --color-leaf: #6a9c3b;
+      --color-pink: #ff8fb1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 234, 163, 0.92), transparent 30%),
+        radial-gradient(circle at top right, rgba(115, 99, 255, 0.14), transparent 32%),
+        linear-gradient(180deg, #fff5d7 0%, #fff9ee 28%, #1d1840 72%, #120f2c 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    img, svg, canvas { display: block; max-width: 100%; }
+    button { font: inherit; border: none; background: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -3rem;
+      background: var(--color-night);
+      color: white;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 40;
+      transition: top var(--transition-interactive);
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .confetti-layer,
+    .stars,
+    .moon-wrap,
+    .decor-flower,
+    .glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #confetti-canvas {
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .stars {
+      z-index: 1;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--color-star);
+      box-shadow: 0 0 14px rgba(255, 245, 200, 0.9);
+      animation: twinkle 2.6s ease-in-out infinite;
+      opacity: 0.6;
+    }
+    .star:nth-child(3n) { width: 2px; height: 2px; animation-duration: 3.6s; }
+    .star:nth-child(4n) { width: 4px; height: 4px; animation-duration: 4.1s; }
+
+    .moon-wrap {
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: clamp(1rem, 5vw, 3rem);
+    }
+    .moon {
+      width: clamp(72px, 18vw, 128px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf1 0%, var(--color-moon) 35%, #ffd96e 68%, rgba(255, 214, 93, 0.32) 100%);
+      box-shadow: 0 0 55px rgba(255, 227, 149, 0.45);
+      position: relative;
+      margin-top: min(5vh, 2.5rem);
+    }
+    .moon::after {
+      content: '';
+      position: absolute;
+      inset: 12% 0 0 24%;
+      background: rgba(29, 24, 64, 0.88);
+      border-radius: 50%;
+      transform: scale(0.9);
+    }
+
+    .glow {
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 209, 87, 0.24), transparent 26%),
+        radial-gradient(circle at 80% 22%, rgba(110, 99, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 50% 70%, rgba(255, 143, 177, 0.14), transparent 22%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 5;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: var(--space-4);
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(255, 248, 232, 0.86), rgba(255, 248, 232, 0.4));
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      border-color: var(--color-divider);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 1.5rem));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      color: var(--color-night);
+      filter: drop-shadow(0 6px 14px rgba(242, 177, 27, 0.25));
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: var(--text-sm);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+
+    .theme-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero,
+    .section {
+      width: min(1120px, calc(100% - 1.5rem));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: calc(100dvh - 86px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+      padding: clamp(2rem, 4vw, 4rem) 0 clamp(4rem, 8vw, 6rem);
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: var(--space-5);
+      padding-block: var(--space-8);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      width: fit-content;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 250, 238, 0.72);
+      border: 1px solid rgba(115, 77, 20, 0.14);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      line-height: 0.95;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: var(--text-hero);
+      max-width: 9ch;
+      color: #2c1b3f;
+      text-wrap: balance;
+    }
+
+    .hero-copy p {
+      max-width: 56ch;
+      color: var(--color-text-muted);
+      font-size: var(--text-base);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: transform var(--transition-interactive), background var(--transition-interactive), box-shadow var(--transition-interactive);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), #ffd65c);
+      color: #352101;
+      box-shadow: 0 18px 30px rgba(242, 177, 27, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.56);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 540px;
+      display: grid;
+      place-items: center;
+    }
+
+    .card-scene {
+      width: min(100%, 480px);
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.76), rgba(255, 245, 222, 0.4));
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 32px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(22px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-top {
+      padding: var(--space-8);
+      background:
+        radial-gradient(circle at top, rgba(255, 238, 157, 0.55), transparent 50%),
+        linear-gradient(180deg, rgba(255,255,255,0.68), rgba(255,255,255,0.28));
+    }
+
+    .night-window {
+      border-radius: 24px;
+      min-height: 360px;
+      padding: var(--space-6);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 249, 191, 0.28), transparent 20%),
+        linear-gradient(180deg, rgba(74, 67, 142, 0.98), rgba(17, 14, 40, 1));
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .night-window .mini-star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff5ca;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 248, 205, 0.8);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .moon-mini {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      width: 74px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 35%, #fffdf4 0%, #ffe89f 38%, #ffd36d 76%, rgba(255,211,109,0.2) 100%);
+      box-shadow: 0 0 34px rgba(255, 227, 149, 0.42);
+    }
+
+    .moon-mini::after {
+      content: '';
+      position: absolute;
+      inset: 16% 0 0 26%;
+      background: #2c275e;
+      border-radius: 50%;
+    }
+
+    .message-plaque {
+      position: absolute;
+      left: 1.25rem;
+      right: 1.25rem;
+      bottom: 1.4rem;
+      padding: 1rem 1.1rem;
+      border-radius: 20px;
+      background: rgba(255, 250, 239, 0.11);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fdf5d7;
+      backdrop-filter: blur(7px);
+    }
+
+    .message-plaque strong {
+      display: block;
+      font-size: var(--text-lg);
+      font-family: var(--font-display);
+      margin-bottom: 0.2rem;
+    }
+
+    .message-plaque span {
+      color: rgba(253, 245, 215, 0.82);
+      font-size: var(--text-sm);
+    }
+
+    .sunflower-cluster {
+      position: absolute;
+      inset: auto 0 -12px 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.2rem;
+      align-items: flex-end;
+    }
+
+    .sunflower {
+      --size: 112px;
+      position: relative;
+      width: var(--size);
+      height: calc(var(--size) + 54px);
+      flex: 0 0 auto;
+      transform-origin: bottom center;
+      animation: sway 5s ease-in-out infinite;
+    }
+
+    .sunflower:nth-child(2) { --size: 138px; animation-delay: -1s; }
+    .sunflower:nth-child(3) { --size: 118px; animation-delay: -2s; }
+    .sunflower:nth-child(4) { --size: 100px; animation-delay: -3s; }
+
+    .sunflower .stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 8px;
+      height: 72px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #8cc54a, #4f7f1f);
+      border-radius: var(--radius-full);
+    }
+
+    .sunflower .leaf {
+      position: absolute;
+      bottom: 22px;
+      width: 36px;
+      height: 20px;
+      background: linear-gradient(135deg, #8fcf54, #5e8a28);
+      border-radius: 100% 0 100% 0;
+    }
+
+    .sunflower .leaf.left { left: calc(50% - 34px); transform: rotate(-26deg); }
+    .sunflower .leaf.right { right: calc(50% - 34px); transform: rotate(28deg) scaleX(-1); }
+
+    .sunflower-head {
+      position: absolute;
+      left: 50%;
+      bottom: 56px;
+      width: var(--size);
+      height: var(--size);
+      transform: translateX(-50%);
+    }
+
+    .petal {
+      position: absolute;
+      width: 28%;
+      height: 48%;
+      left: 36%;
+      top: 2%;
+      transform-origin: 50% 88%;
+      border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(180deg, #ffe88a 0%, var(--color-sunflower-petal) 48%, var(--color-sunflower-petal-deep) 100%);
+      box-shadow: inset 0 -3px 5px rgba(184, 112, 0, 0.18);
+    }
+
+    .center-disc {
+      position: absolute;
+      inset: 26%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #8a5a0d 0%, var(--color-sunflower-center) 56%, #472902 100%);
+      box-shadow: inset 0 0 0 6px rgba(255, 198, 71, 0.12);
+      z-index: 2;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-5) var(--space-6) var(--space-6);
+      align-items: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .section {
+      padding: clamp(3rem, 6vw, 6rem) 0;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .panel {
+      padding: var(--space-6);
+      background: rgba(255, 249, 235, 0.72);
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.38);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: '';
+      position: absolute;
+      inset: auto -15% -30% auto;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 210, 73, 0.38), transparent 68%);
+      pointer-events: none;
+    }
+
+    .panel h2,
+    .love-note h2 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-3);
+      color: #2a1e45;
+    }
+
+    .panel h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-2);
+    }
+
+    .panel p,
+    .love-note p,
+    .timeline-card p {
+      color: var(--color-text-muted);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 40px;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-full);
+      background: rgba(255, 241, 173, 0.65);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-4);
+    }
+
+    .love-note {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-4);
+      align-items: stretch;
+    }
+
+    .letter,
+    .wish-card {
+      background: rgba(255, 250, 241, 0.78);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.42);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(18px);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .letter p + p,
+    .wish-card p + p {
+      margin-top: var(--space-4);
+    }
+
+    .wish-list {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      background: rgba(255, 241, 173, 0.32);
+      border: 1px solid rgba(242, 177, 27, 0.22);
+    }
+
+    .wish-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.72);
+      font-size: 1rem;
+      flex: 0 0 auto;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    .timeline-card {
+      background: rgba(27, 23, 60, 0.78);
+      color: #fff6df;
+      border-radius: 28px;
+      padding: var(--space-6);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-card::after {
+      content: '';
+      position: absolute;
+      inset: auto auto -42px -24px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 207, 84, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .timeline-card span {
+      display: inline-block;
+      margin-bottom: var(--space-3);
+      color: #ffd975;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+
+    .timeline-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-2);
+      line-height: 1;
+    }
+
+    .timeline-card p { color: rgba(255, 246, 223, 0.82); }
+
+    .footer-note {
+      text-align: center;
+      padding: 0 0 var(--space-16);
+      color: rgba(255, 248, 232, 0.88);
+    }
+
+    .footer-note p {
+      margin-inline: auto;
+      max-width: 48ch;
+    }
+
+    .decor-flower {
+      z-index: 3;
+    }
+
+    .decor-flower svg {
+      position: absolute;
+      width: clamp(84px, 14vw, 180px);
+      opacity: 0.92;
+      filter: drop-shadow(0 16px 24px rgba(62, 42, 7, 0.15));
+      animation: floaty 6s ease-in-out infinite;
+    }
+
+    .decor-flower.left svg { left: -12px; top: 25%; }
+    .decor-flower.right svg { right: -18px; top: 62%; animation-delay: -2.2s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.8deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .love-note,
+      .panel-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: var(--space-8);
+      }
+
+      .hero-art {
+        min-height: auto;
+      }
+
+      .card-scene {
+        max-width: 540px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 0.75rem;
+      }
+
+      .nav,
+      .hero,
+      .section {
+        width: min(100% - 1rem, 1120px);
+      }
+
+      .hero-copy {
+        padding-block: var(--space-4) var(--space-2);
+      }
+
+      h1 {
+        max-width: 8ch;
+      }
+
+      .card-top {
+        padding: var(--space-4);
+      }
+
+      .night-window {
+        min-height: 320px;
+        padding: var(--space-4);
+      }
+
+      .moon-mini {
+        width: 58px;
+        top: 1.25rem;
+        right: 1.25rem;
+      }
+
+      .message-plaque {
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 1rem;
+      }
+
+      .card-bottom {
+        padding: var(--space-4);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sunflower { --size: 86px; }
+      .sunflower:nth-child(2) { --size: 106px; }
+      .sunflower:nth-child(3) { --size: 92px; }
+      .sunflower:nth-child(4) { --size: 78px; }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .panel,
+      .letter,
+      .wish-card,
+      .timeline-card {
+        padding: var(--space-5);
+      }
+
+      .decor-flower.right svg {
+        top: 74%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="moon-wrap" aria-hidden="true"><div class="moon"></div></div>
+  <div class="decor-flower left" aria-hidden="true">
+    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(90 90)">
+        <ellipse rx="20" ry="54" transform="rotate(0) translate(0 -40)" fill="#FFCC33"/>
+        <ellipse rx="20" ry="54" transform="rotate(45) translate(0 -40)" fill="#FFD95C"/>
+        <ellipse rx="20" ry="54" transform="rotate(90) translate(0 -40)" fill="#FFBA08"/>
+        <ellipse rx="20" ry="54" transform="rotate(135) translate(0 -40)" fill="#FFD166"/>
+        <ellipse rx="20" ry="54" transform="rotate(180) translate(0 -40)" fill="#FFCC33"/>
+        <ellipse rx="20" ry="54" transform="rotate(225) translate(0 -40)" fill="#FFDD7A"/>
+        <ellipse rx="20" ry="54" transform="rotate(270) translate(0 -40)" fill="#FFBA08"/>
+        <ellipse rx="20" ry="54" transform="rotate(315) translate(0 -40)" fill="#FFD166"/>
+        <circle r="34" fill="#6C4300"/>
+        <circle r="24" fill="#8A5A0D"/>
+      </g>
+    </svg>
+  </div>
+  <div class="decor-flower right" aria-hidden="true">
+    <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(90 90)">
+        <ellipse rx="18" ry="50" transform="rotate(18) translate(0 -38)" fill="#FFD95C"/>
+        <ellipse rx="18" ry="50" transform="rotate(63) translate(0 -38)" fill="#FFCC33"/>
+        <ellipse rx="18" ry="50" transform="rotate(108) translate(0 -38)" fill="#FFBA08"/>
+        <ellipse rx="18" ry="50" transform="rotate(153) translate(0 -38)" fill="#FFD166"/>
+        <ellipse rx="18" ry="50" transform="rotate(198) translate(0 -38)" fill="#FFD95C"/>
+        <ellipse rx="18" ry="50" transform="rotate(243) translate(0 -38)" fill="#FFCC33"/>
+        <ellipse rx="18" ry="50" transform="rotate(288) translate(0 -38)" fill="#FFBA08"/>
+        <ellipse rx="18" ry="50" transform="rotate(333) translate(0 -38)" fill="#FFD166"/>
+        <circle r="30" fill="#6C4300"/>
+        <circle r="20" fill="#8A5A0D"/>
+      </g>
+    </svg>
+  </div>
+  <canvas id="confetti-canvas" class="confetti-layer" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <nav class="nav" aria-label="Birthday navigation">
+        <div class="brand" aria-label="Birthday site logo">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sunflower and crescent moon logo">
+            <circle cx="32" cy="32" r="10" fill="currentColor" opacity="0.9"/>
+            <path d="M32 7C34 12 38 16 43 18C38 20 34 24 32 29C30 24 26 20 21 18C26 16 30 12 32 7Z" fill="#FFCC33"/>
+            <path d="M32 35C34 40 38 44 43 46C38 48 34 52 32 57C30 52 26 48 21 46C26 44 30 40 32 35Z" fill="#FFCC33"/>
+            <path d="M7 32C12 30 16 26 18 21C20 26 24 30 29 32C24 34 20 38 18 43C16 38 12 34 7 32Z" fill="#FFBA08"/>
+            <path d="M35 19C38 11 44 8 51 12C45 12 42 16 43 22C40 22 37 21 35 19Z" fill="#FFF1AD"/>
+          </svg>
+          <div class="brand-copy">
+            <strong>Birthday Bloom</strong>
+            <span>Sunflowers, moonlight, and confetti</span>
+          </div>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">For the birthday girl</div>
+          <h1>Happy Birthday, Mayuu, My Januu..❤️</h1>
+          <p>
+            This page is made like a little celebration in the sky: warm sunflowers for your smile, moonlight for your calm, and a shower of confetti for the joy you bring into every moment.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="celebrateBtn" type="button">Celebrate with confetti</button>
+            <a class="btn btn-secondary" href="#love-note">Read your birthday note</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" aria-label="Decorative birthday card scene">
+          <article class="card-scene">
+            <div class="card-top">
+              <div class="night-window">
+                <div class="moon-mini"></div>
+                <div class="mini-star" style="top: 16%; left: 16%;"></div>
+                <div class="mini-star" style="top: 25%; left: 56%;"></div>
+                <div class="mini-star" style="top: 12%; left: 72%;"></div>
+                <div class="mini-star" style="top: 34%; left: 28%;"></div>
+                <div class="mini-star" style="top: 42%; left: 78%;"></div>
+                <div class="mini-star" style="top: 52%; left: 12%;"></div>
+                <div class="mini-star" style="top: 62%; left: 64%;"></div>
+                <div class="message-plaque">
+                  <strong>To my Mayu</strong>
+                  <span>May your year bloom brighter than every sunflower field and sparkle gentler than every midnight star.</span>
+                </div>
+                <div class="sunflower-cluster" aria-hidden="true">
+                  <div class="sunflower">
+                    <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+                    <div class="sunflower-head">
+                      <div class="petal" style="transform: rotate(0deg);"></div>
+                      <div class="petal" style="transform: rotate(45deg);"></div>
+                      <div class="petal" style="transform: rotate(90deg);"></div>
+                      <div class="petal" style="transform: rotate(135deg);"></div>
+                      <div class="petal" style="transform: rotate(180deg);"></div>
+                      <div class="petal" style="transform: rotate(225deg);"></div>
+                      <div class="petal" style="transform: rotate(270deg);"></div>
+                      <div class="petal" style="transform: rotate(315deg);"></div>
+                      <div class="center-disc"></div>
+                    </div>
+                  </div>
+                  <div class="sunflower">
+                    <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+                    <div class="sunflower-head">
+                      <div class="petal" style="transform: rotate(0deg);"></div>
+                      <div class="petal" style="transform: rotate(30deg);"></div>
+                      <div class="petal" style="transform: rotate(60deg);"></div>
+                      <div class="petal" style="transform: rotate(90deg);"></div>
+                      <div class="petal" style="transform: rotate(120deg);"></div>
+                      <div class="petal" style="transform: rotate(150deg);"></div>
+                      <div class="petal" style="transform: rotate(180deg);"></div>
+                      <div class="petal" style="transform: rotate(210deg);"></div>
+                      <div class="petal" style="transform: rotate(240deg);"></div>
+                      <div class="petal" style="transform: rotate(270deg);"></div>
+                      <div class="petal" style="transform: rotate(300deg);"></div>
+                      <div class="petal" style="transform: rotate(330deg);"></div>
+                      <div class="center-disc"></div>
+                    </div>
+                  </div>
+                  <div class="sunflower">
+                    <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+                    <div class="sunflower-head">
+                      <div class="petal" style="transform: rotate(0deg);"></div>
+                      <div class="petal" style="transform: rotate(45deg);"></div>
+                      <div class="petal" style="transform: rotate(90deg);"></div>
+                      <div class="petal" style="transform: rotate(135deg);"></div>
+                      <div class="petal" style="transform: rotate(180deg);"></div>
+                      <div class="petal" style="transform: rotate(225deg);"></div>
+                      <div class="petal" style="transform: rotate(270deg);"></div>
+                      <div class="petal" style="transform: rotate(315deg);"></div>
+                      <div class="center-disc"></div>
+                    </div>
+                  </div>
+                  <div class="sunflower">
+                    <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+                    <div class="sunflower-head">
+                      <div class="petal" style="transform: rotate(0deg);"></div>
+                      <div class="petal" style="transform: rotate(60deg);"></div>
+                      <div class="petal" style="transform: rotate(120deg);"></div>
+                      <div class="petal" style="transform: rotate(180deg);"></div>
+                      <div class="petal" style="transform: rotate(240deg);"></div>
+                      <div class="petal" style="transform: rotate(300deg);"></div>
+                      <div class="center-disc"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <span>Made with warmth, sparkle, and a little midnight magic.</span>
+              <span>Tap the button and watch the celebration fall.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+
+      <section class="section love-note reveal" id="love-note">
+        <article class="letter">
+          <div class="chip">Birthday note</div>
+          <h2>A page written for her.</h2>
+          <p>
+            Happy Birthday Mayuu..🩷 I love you soo much Jaanuu 🫶🏻🫠 Mai bus yahi chahta hu ki tu khush rahe hamesha and kabhi kisi cheez ka dukh na ho. Mai tujhse bahut pyaar karta hu and karta rahunga bhale hi kuch bhi ho jaye....&lt;&lt;3
+          </p>
+          <p>
+            This little page is only for you, Mayu — a small birthday surprise filled with sunflowers, moonlight, stars, and all my love.
+          </p>
+        </article>
+        <aside class="wish-card">
+          <div class="chip">Little wishes</div>
+          <h2>Things I hope for you</h2>
+          <div class="wish-list" role="list">
+            <div class="wish-item" role="listitem"><div class="wish-icon">🌻</div><div>More days that feel golden, warm, and full of ease.</div></div>
+            <div class="wish-item" role="listitem"><div class="wish-icon">🌙</div><div>Quiet nights with peace in your heart and dreams in your eyes.</div></div>
+            <div class="wish-item" role="listitem"><div class="wish-icon">✨</div><div>Surprises that make you smile before you even notice it.</div></div>
+            <div class="wish-item" role="listitem"><div class="wish-icon">💛</div><div>A year that treats you gently and celebrates you loudly.</div></div>
+          </div>
+        </aside>
+      </section>
+
+
+    </main>
+
+    <footer class="footer-note reveal">
+      <p>Tip: edit the heading, note, and wishes inside the HTML to add her name, your date, or your own special memory before sharing it.</p>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.querySelector('[data-theme-toggle]');
+    let activeTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', activeTheme);
+
+    const renderThemeIcon = () => {
+      if (!themeButton) return;
+      themeButton.setAttribute('aria-label', 'Switch to ' + (activeTheme === 'dark' ? 'light' : 'dark') + ' mode');
+      themeButton.innerHTML = activeTheme === 'dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    };
+    renderThemeIcon();
+    themeButton?.addEventListener('click', () => {
+      activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', activeTheme);
+      renderThemeIcon();
+    });
+
+    const header = document.querySelector('.site-header');
+    const onScroll = () => {
+      if (window.scrollY > 16) header?.classList.add('scrolled');
+      else header?.classList.remove('scrolled');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const starsEl = document.getElementById('stars');
+    const starCount = window.innerWidth < 640 ? 42 : 74;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+      star.style.opacity = (0.35 + Math.random() * 0.65).toFixed(2);
+      starsEl.appendChild(star);
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      reveals.forEach(el => el.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let rafId = null;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function burstConfetti(power = 1) {
+      const colors = ['#ffcc33', '#ffd95c', '#fff1ad', '#ff8fb1', '#7c6cff', '#ffffff'];
+      const total = Math.round((window.innerWidth < 640 ? 120 : 180) * power);
+      for (let i = 0; i < total; i++) {
+        confettiPieces.push({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * window.innerHeight * 0.5,
+          w: 5 + Math.random() * 8,
+          h: 9 + Math.random() * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: -2 + Math.random() * 4,
+          vy: 2 + Math.random() * 3.6,
+          gravity: 0.035 + Math.random() * 0.05,
+          rotation: Math.random() * Math.PI,
+          spin: -0.16 + Math.random() * 0.32,
+          alpha: 0.7 + Math.random() * 0.3,
+          shape: Math.random() > 0.7 ? 'circle' : 'rect'
+        });
+      }
+      if (!rafId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(piece => {
+        piece.x += piece.vx;
+        piece.y += piece.vy;
+        piece.vy += piece.gravity;
+        piece.rotation += piece.spin;
+        if (piece.shape === 'circle') {
+          ctx.save();
+          ctx.globalAlpha = piece.alpha;
+          ctx.beginPath();
+          ctx.fillStyle = piece.color;
+          ctx.arc(piece.x, piece.y, piece.w * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.translate(piece.x, piece.y);
+          ctx.rotate(piece.rotation);
+          ctx.globalAlpha = piece.alpha;
+          ctx.fillStyle = piece.color;
+          ctx.fillRect(-piece.w / 2, -piece.h / 2, piece.w, piece.h);
+          ctx.restore();
+        }
+      });
+      confettiPieces = confettiPieces.filter(piece => piece.y < window.innerHeight + 40);
+      if (confettiPieces.length) {
+        rafId = requestAnimationFrame(animateConfetti);
+      } else {
+        rafId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    document.getElementById('celebrateBtn')?.addEventListener('click', () => burstConfetti(1.2));
+
+    if (!reduceMotion) {
+      window.addEventListener('load', () => {
+        setTimeout(() => burstConfetti(0.9), 450);
+      });
+    }
+  </script>
+</body>
+</html>
